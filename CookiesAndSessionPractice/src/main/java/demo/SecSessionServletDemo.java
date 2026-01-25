@@ -22,17 +22,18 @@ public class SecSessionServletDemo extends HttpServlet{
 	
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		HttpSession session = req.getSession(false);
+		HttpSession session = req.getSession(false);//give null if session is null
 		PrintWriter out = resp.getWriter();
-		if (session == null) {
-	        out.print("<p>Session expired or not found!</p>");
-	        out.print("<a href='index.html'>Login again</a>");
-	        return;
-	    }
+		if(session==null) {
+			out.print("<p>Session expired or not found</p>");
+			out.print("<a href='index.html'>Login Again</a>");
+			return;
+		}
 
 	    out.print("<p>First Name: " + session.getAttribute("firstName") + "</p>");
 	    out.print("<p>Last Name: " + session.getAttribute("lastName") + "</p>");
 	}
+	
 	
 	@Override
 	public void destroy() {
